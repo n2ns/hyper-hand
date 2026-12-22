@@ -154,15 +154,16 @@ func TestWakeDisplay(t *testing.T) {
 		name    string
 		session proto.SessionStateResult
 		want    string
+		next    string
 	}{
-		{"console", console, ""},
-		{"locked", proto.SessionStateResult{Console: true, Locked: true}, codeSessionUnusable},
-		{"remote", proto.SessionStateResult{}, codeSessionUnusable},
-		{"secure", proto.SessionStateResult{Console: true, SecureDesktop: true}, codeSessionUnusable},
-		{"sign-in", proto.SessionStateResult{Console: true, LogonUI: true}, codeSessionUnusable},
-		{"consent", proto.SessionStateResult{Console: true, Consent: true}, codeSessionUnusable},
-		{"off", console, codeFailed},
-		{"api failure", console, codeFailed},
+		{"console", console, "", ""},
+		{"locked", proto.SessionStateResult{Console: true, Locked: true}, codeSessionUnusable, "call vm_unlock"},
+		{"remote", proto.SessionStateResult{}, codeSessionUnusable, "call vm_take_console"},
+		{"secure", proto.SessionStateResult{Console: true, SecureDesktop: true}, codeSessionUnusable, "answer the prompt first"},
+		{"sign-in", proto.SessionStateResult{Console: true, LogonUI: true}, codeSessionUnusable, "answer the prompt first"},
+		{"consent", proto.SessionStateResult{Console: true, Consent: true}, codeSessionUnusable, "answer the prompt first"},
+		{"off", console, codeFailed, "call vm_start"},
+		{"api failure", console, codeFailed, ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			td := newTestDeps(t, &fakeCall{results: map[string]any{proto.OpWakeDisplay: tc.session}})
@@ -182,6 +183,9 @@ func TestWakeDisplay(t *testing.T) {
 			if tc.want != "" {
 				if !r.IsError || out["error"] != tc.want || len(td.observed) != 0 {
 					t.Fatalf("want %s without observation, got %v", tc.want, out)
+				}
+				if next, _ := out["next"].(string); !strings.HasPrefix(next, tc.next) {
+					t.Fatalf("want next %q, got %v", tc.next, out)
 				}
 				return
 			}

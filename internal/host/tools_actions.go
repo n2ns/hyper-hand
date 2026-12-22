@@ -130,7 +130,11 @@ func registerActions(d *deps) {
 				return nil, agentErr(err)
 			}
 			if !s.CanWakeDisplay() {
-				return nil, refuse(codeSessionUnusable, "check vm_status; use the unlocked basic console desktop", map[string]any{"session": s}, "display wake requires an unlocked console without a secure desktop or prompt")
+				a.ws = &proto.WindowsResult{Session: &s}
+				if err := a.checkSession(true); err != nil {
+					return nil, err
+				}
+				return nil, refuse(codeSessionUnusable, "answer the prompt first with vm_key or vm_click without observation_id (raw screen input), then retry", map[string]any{"session": s}, "a sign-in screen or UAC prompt is open in the guest session")
 			}
 			return &actionOut{fields: map[string]any{"vm": a.vm, "state": "requested"}}, nil
 		})
