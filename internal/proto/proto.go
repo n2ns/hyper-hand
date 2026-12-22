@@ -21,7 +21,7 @@ var Version = "dev"
 
 // Protocol is the wire protocol generation. The host refuses an agent whose ping reports a lower Protocol with the
 // error code agent_outdated; there is no compatibility path for older agents.
-const Protocol = 6
+const Protocol = 7
 
 const (
 	OpPing         = "ping"          // -> PingResult
@@ -39,6 +39,7 @@ const (
 	OpHScroll      = "hscroll"       // HScrollArgs: horizontal wheel at a screen point (SendInput; the Hyper-V mouse has none)
 	OpWait         = "wait"          // WaitArgs -> WaitResult
 	OpSessionState = "session_state" // -> SessionStateResult
+	OpWakeDisplay  = "wake_display"  // -> SessionStateResult; requested only on an unlocked console
 	OpUpdateAgent  = "update_agent"  // payload = new exe; the agent answers, replaces itself and restarts
 )
 
@@ -62,6 +63,11 @@ type SessionStateResult struct {
 	SecureDesktop bool `json:"secure_desktop"`
 	LogonUI       bool `json:"logonui"`
 	Consent       bool `json:"consent"`
+}
+
+// CanWakeDisplay restricts wake requests to the user's unlocked console desktop.
+func (s SessionStateResult) CanWakeDisplay() bool {
+	return s.Console && !s.Locked && !s.SecureDesktop && !s.LogonUI && !s.Consent
 }
 
 type PingResult struct {

@@ -20,7 +20,28 @@ var (
 	pWTSEnumerateProcessesW      = wtsapi32.NewProc("WTSEnumerateProcessesW")
 	pOpenInputDesktop            = user32.NewProc("OpenInputDesktop")
 	pCloseDesktop                = user32.NewProc("CloseDesktop")
+	pSetThreadExecutionState     = kernel32.NewProc("SetThreadExecutionState")
 )
+
+func wakeDisplay(ctx context.Context, _ json.RawMessage, _ []byte) (any, []byte, error) {
+	state, _, err := sessionState(ctx, nil, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, nil, err
+	}
+	s := state.(proto.SessionStateResult)
+	if !s.CanWakeDisplay() {
+		return s, nil, nil // the host reports session_unusable with the session details
+	}
+	// A one-shot request, never ES_CONTINUOUS: no persistent change on the OS thread.
+	const esDisplayRequired = 0x00000002
+	if previous, _, _ := pSetThreadExecutionState.Call(esDisplayRequired); previous == 0 {
+		return nil, nil, errors.New("SetThreadExecutionState(ES_DISPLAY_REQUIRED) failed")
+	}
+	return s, nil, nil
+}
 
 // sessionState reports the agent's session state that decides whether the host may type an unlock password.
 func sessionState(context.Context, json.RawMessage, []byte) (any, []byte, error) {

@@ -89,6 +89,11 @@ type typeTextIn struct {
 	afterIn
 }
 
+type wakeDisplayIn struct {
+	VM string `json:"vm,omitempty" jsonschema:"VM name from vm_list (required)"`
+	afterIn
+}
+
 type keyIn struct {
 	VM       string   `json:"vm,omitempty" jsonschema:"VM name from vm_list (required)"`
 	Keys     string   `json:"keys,omitempty" jsonschema:"a key or combination such as enter, ctrl+s, alt+f4; pass either keys or sequence"`
@@ -110,6 +115,27 @@ func validateModifiers(mods []string) error {
 
 // registerActions registers the mouse, keyboard and control-action tools.
 func registerActions(d *deps) {
+	addToolIn(d, toolSpec{name: "vm_wake_display", desc: "Ask Windows in a running VM to wake its display once without keyboard or mouse input. Requires the guest agent on an unlocked console. Does not unlock, move sessions or change power settings. state requested is not proof of visible content: inspect the after screenshot (default) before acting." + descUntrusted}, func(ctx context.Context, in wakeDisplayIn) (*mcp.CallToolResult, error) {
+		v, err := d.raw.Find(in.VM)
+		if err != nil {
+			return nil, vmErr(err)
+		}
+		if v.State != "Running" {
+			return nil, refuse(codeFailed, "call vm_start", map[string]any{"vm": v.Name, "state": powerState(v.State)}, "VM %s is %s", v.Name, powerState(v.State))
+		}
+		return d.run(ctx, v.Name, in.afterIn, afterScreenshot, func(a *action) (*actionOut, error) {
+			var s proto.SessionStateResult
+			a.mutated = true
+			if _, err := d.call(ctx, a.vm, proto.OpWakeDisplay, nil, nil, &s); err != nil {
+				return nil, agentErr(err)
+			}
+			if !s.CanWakeDisplay() {
+				return nil, refuse(codeSessionUnusable, "check vm_status; use the unlocked basic console desktop", map[string]any{"session": s}, "display wake requires an unlocked console without a secure desktop or prompt")
+			}
+			return &actionOut{fields: map[string]any{"vm": a.vm, "state": "requested"}}, nil
+		})
+	})
+
 	addToolIn(d, toolSpec{name: "vm_click", desc: "Click in the guest. Target: observation_id with x,y (pixels of that observation's image) or with index (a control of its tree, clicked at its centre); or x,y alone as raw screen pixels with no checks. With an observation the host maps the coordinates, checks the session, that the observation is still fresh, activates the window (activate), and refuses a disabled target (target_disabled), a covered point (covered) or a higher-integrity target (integrity_mismatch); every refusal names the handle to act on next. Result: {ok, window: the window that received the click, after: the observe_after observation}." + descUntrusted}, func(ctx context.Context, in clickIn) (*mcp.CallToolResult, error) {
 		button := map[string]int{"": 1, "left": 1, "right": 2, "middle": 3}[in.Button]
 		if button == 0 {

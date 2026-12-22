@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `vm_wake_display` asks Windows to wake an unlocked guest display without sending input and returns a screenshot by default. The guest protocol is now 7; run `vm_update_agent` on older guests, including after restoring an older checkpoint.
+
 ## [0.6.1] - 2026-10-25
 
 ### Added

@@ -33,7 +33,7 @@ Every refusal and failure is returned as an MCP result with `isError: true` whos
 | `vm_busy` | Another task owns writes to this VM; its `vm_end_turn` must release ownership. Fields `vm`, `owner_task_id`, `owner_idle_ms`, `owner_in_flight` |
 | `stale_observation` | The observation is unknown, evicted or belongs to another task/VM; its window identity or geometry changed; a HyperHand lifecycle operation invalidated it; or its coordinates fail revision or local screenshot checks (see 4.1) |
 | `stale_element` | `index` is not in the observation's tree, or the control's runtime ID no longer resolves in the window when the host re-locates it before acting |
-| `session_unusable` | A targeted action: the agent reports its session locked, not the VM console session, or keyboard input on the secure desktop (see 4.4 step 2); untargeted `vm_type` of non-ASCII text while the session is locked or on the secure desktop |
+| `session_unusable` | `vm_wake_display` outside an unlocked console desktop (3.5); a targeted action: the agent reports its session locked, not the VM console session, or keyboard input on the secure desktop (see 4.4 step 2); untargeted `vm_type` of non-ASCII text while the session is locked or on the secure desktop |
 | `activate_failed` | The target window (or one of its own windows) is not in the foreground and could not be brought there, or `activate` is `false` |
 | `target_disabled` | The target window, or the window of its group that would receive input, is disabled or minimized (typically a modal dialog is open) |
 | `covered` | The screen point of a pointer action reaches a top-level window outside the target's group |
@@ -43,7 +43,7 @@ Every refusal and failure is returned as an MCP result with `isError: true` whos
 | `unsupported_pattern` | The control does not support the requested pattern action; `supported` lists the patterns it does support |
 | `partial_input` | `vm_type` or `vm_key` stopped after some input was injected; `applied_chars` / `total_chars` or `applied` / `total` say how much. A failure before anything was injected keeps the underlying code (`failed` with `applied_chars: 0`, or the refusal of the first combination) |
 | `agent_required` | The operation needs the guest agent, which did not answer or is not installed |
-| `agent_outdated` | The agent's protocol is older than the host's (`protocol` 6): every new agent connection is pinged first and every op except `ping` and `update_agent` is then refused (see 8.6); also an agent that answered `unknown op`. `next` is `call vm_update_agent` |
+| `agent_outdated` | The agent's protocol is older than the host's (`protocol` 7): every new agent connection is pinged first and every op except `ping` and `update_agent` is then refused (see 8.6); also an agent that answered `unknown op`. `next` is `call vm_update_agent` |
 | `ambiguous_target` | `pid` alone selects a process with several visible windows; `handles` lists them. A checkpoint `name` that several checkpoints have; `ids` lists them (see 3.3) |
 | `no_window` | No visible window has the given `handle` or `pid`, no window is in the foreground when one is needed, or `vm_launch` saw no window in time |
 | `elevation_timeout` | `vm_exec` with `admin`: `timeout_ms` passed before elevation completed (an unanswered UAC prompt, or a timeout too short to elevate), so the command did not run; field `timeout_ms` (see 5.5) |
