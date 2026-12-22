@@ -46,6 +46,7 @@ var handlers = map[string]Handler{
 	proto.OpWindowAt:           windowAt,
 	proto.OpWait:               waitOp,
 	proto.OpSessionState:       sessionState,
+	proto.OpWakeDisplay:        wakeDisplay,
 	proto.OpUpdateAgent:        updateAgent,
 }
 

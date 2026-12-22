@@ -45,6 +45,7 @@ uint32 header length | uint64 payload length | header JSON | payload bytes
 | `window_at` | `{x, y}` | `{handle, class, pid, process}`, the top-level window a click at that screen point reaches; handle 0 off screen |
 | `list_windows` | `{focused}` (optional) | `{windows: [{handle, title, class, pid, process, rect, enabled, foreground, minimized, owner, modal, group_root, integrity, hosted_pid}], foreground, focused, session, agent_integrity}`; `hosted_pid` (omitted when 0) is set on a UWP app's `ApplicationFrameHost` frame (see 4.2); `focused` is the UIA focused control (see 4.2), read through a helper process only when the args ask for it (`vm_windows`, `vm_find_controls`, `vm_observe`), `session` the `session_state` result, `agent_integrity` the agent's own integrity level |
 | `wait` | `{kind, name, path, timeout_ms}` | `{satisfied}` |
+| `wake_display` | none | The `session_state` fields sampled before calling `SetThreadExecutionState(ES_DISPLAY_REQUIRED)` once. The agent skips the call unless `console` is true and all other flags are false. A zero API return is an error. |
 | `session_state` | none | `{locked, console, secure_desktop, logonui, consent}` for the agent's session (see 3.5) |
 | `update_agent` | payload (new executable) | none; the agent then restarts (see 8.5) |
 

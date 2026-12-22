@@ -148,6 +148,50 @@ func options() *proto.WindowInfo {
 	return &w
 }
 
+func TestWakeDisplay(t *testing.T) {
+	console := proto.SessionStateResult{Console: true}
+	for _, tc := range []struct {
+		name    string
+		session proto.SessionStateResult
+		want    string
+	}{
+		{"console", console, ""},
+		{"locked", proto.SessionStateResult{Console: true, Locked: true}, codeSessionUnusable},
+		{"remote", proto.SessionStateResult{}, codeSessionUnusable},
+		{"secure", proto.SessionStateResult{Console: true, SecureDesktop: true}, codeSessionUnusable},
+		{"sign-in", proto.SessionStateResult{Console: true, LogonUI: true}, codeSessionUnusable},
+		{"consent", proto.SessionStateResult{Console: true, Consent: true}, codeSessionUnusable},
+		{"off", console, codeFailed},
+		{"api failure", console, codeFailed},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			td := newTestDeps(t, &fakeCall{results: map[string]any{proto.OpWakeDisplay: tc.session}})
+			vm := hyperv.VM{ID: "A", Name: "A", State: "Running"}
+			if tc.name == "off" {
+				vm.State = "Off"
+			}
+			if tc.name == "api failure" {
+				td.f.errs = map[string]error{proto.OpWakeDisplay: errors.New("display request failed")}
+			}
+			td.raw = &vmToolsBackend{vms: []hyperv.VM{vm}}
+			r, out := td.call(t, "vm_wake_display", map[string]any{"settle_ms": 1})
+			if td.b.events() != "" || (vm.State == "Off" && len(td.f.ops) != 0) ||
+				(vm.State == "Running" && !slices.Equal(td.f.ops, []string{proto.OpWakeDisplay})) {
+				t.Fatalf("unexpected calls: %v, input: %v", td.f.ops, td.b.events())
+			}
+			if tc.want != "" {
+				if !r.IsError || out["error"] != tc.want || len(td.observed) != 0 {
+					t.Fatalf("want %s without observation, got %v", tc.want, out)
+				}
+				return
+			}
+			if r.IsError || out["state"] != "requested" || out["after"] == nil || len(r.Content) != 2 || len(td.observed) != 1 {
+				t.Fatalf("want a request and fresh screenshot, got %v", out)
+			}
+		})
+	}
+}
+
 func TestClickObservationMapping(t *testing.T) {
 	td := newTestDeps(t, newAgent(10))
 	id := td.put(options(), 0.5, nil)
