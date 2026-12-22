@@ -122,3 +122,7 @@ HyperHand is released under the [Apache License 2.0](LICENSE).
 ## Disclaimer
 
 HyperHand is an independent project, not affiliated with or endorsed by Microsoft or Anthropic. Hyper-V and Windows are trademarks of Microsoft.
+
+---
+
+Built by [N2NS Lab](https://n2ns.com).
