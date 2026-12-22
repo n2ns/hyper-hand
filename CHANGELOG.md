@@ -4,11 +4,17 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.7.0] - 2026-12-23
+
+The guest protocol moves to generation 7: after updating the host, run `vm_update_agent` for every VM, and again after restoring an older checkpoint; until then tools refuse its agent with `agent_outdated`.
 
 ### Added
 
-- `vm_wake_display` asks Windows to wake an unlocked guest display without sending input and returns a screenshot by default. The guest protocol is now 7; run `vm_update_agent` on older guests, including after restoring an older checkpoint.
+- `vm_wake_display` wakes a guest display that Windows turned off, without sending keyboard or mouse input, so the program under test is not affected. It returns a screenshot by default. It needs the guest agent and an unlocked console session; a refusal names the call to make first. Contributed by [@javadavado-svg](https://github.com/javadavado-svg) in [#1](https://github.com/n2ns/hyper-hand/pull/1). Thank you!
+
+### Changed
+
+- HyperHand is now licensed under Apache-2.0 instead of MIT.
 
 ## [0.6.1] - 2026-10-25
 
