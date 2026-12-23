@@ -36,18 +36,32 @@ func requireUnlockedDesktop(t *testing.T) {
 	}
 }
 
+// destroyOnCleanup destroys a window created on this goroutine's thread when the test ends. Only the thread that created
+// a window can destroy it, and cleanups run after the test's deferred calls, so the caller locks the goroutine to its
+// thread before it creates the window, and this unlocks it afterwards. A window left behind blocks every later
+// GetWindowTextW on it: its thread processes no messages.
+func destroyOnCleanup(t *testing.T, h uintptr) {
+	t.Cleanup(func() {
+		defer runtime.UnlockOSThread()
+		if r, _, err := pDestroyWindow.Call(h); r == 0 {
+			t.Errorf("DestroyWindow: %v", err)
+		}
+	})
+}
+
 // testWindow creates a visible, unactivated popup window ("STATIC" with SS_NOTIFY, so hit tests do not pass through it).
 func testWindow(t *testing.T, title string, owner windows.HWND, exStyle uintptr, x, y, w, h int32) windows.HWND {
 	t.Helper()
 	const wsPopup, wsVisible, ssNotify = 0x80000000, 0x10000000, 0x100
 	cls, _ := windows.UTF16PtrFromString("STATIC")
 	name, _ := windows.UTF16PtrFromString(title)
+	runtime.LockOSThread() // until destroyOnCleanup has destroyed the window
 	hw, _, err := pCreateWindowExW.Call(exStyle, uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(name)),
 		wsPopup|wsVisible|ssNotify, uintptr(x), uintptr(y), uintptr(w), uintptr(h), uintptr(owner), 0, 0, 0)
 	if hw == 0 {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { pDestroyWindow.Call(hw) })
+	destroyOnCleanup(t, hw)
 	return windows.HWND(hw)
 }
 
@@ -58,12 +72,13 @@ func offscreenWindow(t *testing.T, title string, owner windows.HWND, x int32) wi
 	const wsPopup, wsVisible, wsExNoActivate, wsExToolWindow = 0x80000000, 0x10000000, 0x08000000, 0x80
 	cls, _ := windows.UTF16PtrFromString("STATIC")
 	name, _ := windows.UTF16PtrFromString(title)
+	runtime.LockOSThread() // until destroyOnCleanup has destroyed the window
 	h, _, err := pCreateWindowExW.Call(wsExNoActivate|wsExToolWindow, uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(name)),
 		wsPopup|wsVisible, uintptr(x), uintptr(y), 300, 200, uintptr(owner), 0, 0, 0)
 	if h == 0 {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { pDestroyWindow.Call(h) })
+	destroyOnCleanup(t, h)
 	return windows.HWND(h)
 }
 
