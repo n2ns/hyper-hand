@@ -3,4 +3,4 @@
 // Nothing here is built or maintained.
 module hyperhand-build-artifacts
 
-go 1.27.0
+go 1.27.5
