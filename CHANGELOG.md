@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.1] - 2026-12-23
+
+### Security
+
+- HyperHand and its guest agent are built with Go 1.27.5, which fixes known vulnerabilities in the Go standard library. The guest protocol is unchanged; run `vm_update_agent` for every VM to update its agent too.
+
 ## [0.7.0] - 2026-12-23
 
 The guest protocol moves to generation 7: after updating the host, run `vm_update_agent` for every VM, and again after restoring an older checkpoint; until then tools refuse its agent with `agent_outdated`.
