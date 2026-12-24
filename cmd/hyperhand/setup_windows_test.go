@@ -495,7 +495,7 @@ func TestUninstallEntry(t *testing.T) {
 		"DisplayIcon":          `C:\Program Files\HyperHand\hyperhand.exe`,
 		"UninstallString":      `"C:\Program Files\HyperHand\hyperhand.exe" uninstall`,
 		"QuietUninstallString": `"C:\Program Files\HyperHand\hyperhand.exe" uninstall --quiet`,
-		"URLInfoAbout":         "https://github.com/n2ns/hyper-hand",
+		"URLInfoAbout":         "https://github.com/n2ns/hyperhand",
 	}
 	if !maps.Equal(strs, want) {
 		t.Errorf("strings %v", strs)

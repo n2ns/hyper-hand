@@ -2,15 +2,15 @@
 
 **Give your AI agent a Windows VM it can see, operate and roll back.**
 
-[![release](https://img.shields.io/github/v/release/n2ns/hyper-hand)](https://github.com/n2ns/hyper-hand/releases/latest)
-[![downloads](https://img.shields.io/github/downloads/n2ns/hyper-hand/total)](https://github.com/n2ns/hyper-hand/releases)
-[![license](https://img.shields.io/github/license/n2ns/hyper-hand)](https://github.com/n2ns/hyper-hand/blob/main/LICENSE)
+[![release](https://img.shields.io/github/v/release/n2ns/hyperhand)](https://github.com/n2ns/hyperhand/releases/latest)
+[![downloads](https://img.shields.io/github/downloads/n2ns/hyperhand/total)](https://github.com/n2ns/hyperhand/releases)
+[![license](https://img.shields.io/github/license/n2ns/hyperhand)](https://github.com/n2ns/hyperhand/blob/main/LICENSE)
 
 HyperHand is an MCP server for Windows and Hyper-V. Connect Claude Code, Codex or another MCP client to let your agent test installers, operate desktop software, run commands and check the results in a virtual machine.
 
 The host-to-guest connection needs no guest network access, and you do not need to give the AI your guest password. Screenshots, mouse and keyboard input work through Hyper-V, including on sign-in screens and UAC prompts.
 
-[Download](https://github.com/n2ns/hyper-hand/releases/latest) · [Quick start](#quick-start) · [User guide](docs/user-guide.md) · [Tool reference](docs/features.md)
+[Download](https://github.com/n2ns/hyperhand/releases/latest) · [Quick start](#quick-start) · [User guide](docs/user-guide.md) · [Tool reference](docs/features.md)
 
 For example, after setup, ask your agent:
 
@@ -36,7 +36,7 @@ Administrator approval is required to install, update or uninstall HyperHand on 
 
 ## Quick start
 
-1. **Install HyperHand on the host.** Download `hyperhand-X.Y.Z-windows-amd64-setup.exe` from the [latest release](https://github.com/n2ns/hyper-hand/releases/latest), double-click it and follow the wizard. Approve the UAC prompt when installing. HyperHand installs to `%ProgramFiles%\HyperHand`, and its tray icon appears. The [user guide](docs/user-guide.md#1-download) also covers the command-line EXE and ZIP packages.
+1. **Install HyperHand on the host.** Download `hyperhand-X.Y.Z-windows-amd64-setup.exe` from the [latest release](https://github.com/n2ns/hyperhand/releases/latest), double-click it and follow the wizard. Approve the UAC prompt when installing. HyperHand installs to `%ProgramFiles%\HyperHand`, and its tray icon appears. The [user guide](docs/user-guide.md#1-download) also covers the command-line EXE and ZIP packages.
 
 2. **Connect your AI client.** Run the command for your client:
 

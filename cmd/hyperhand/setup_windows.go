@@ -186,7 +186,7 @@ func uninstallEntry(p setupPaths, version string, sizeKB uint32) (map[string]str
 		"DisplayIcon":          p.hostExe,
 		"UninstallString":      exe + " uninstall",
 		"QuietUninstallString": exe + " uninstall --quiet",
-		"URLInfoAbout":         "https://github.com/n2ns/hyper-hand",
+		"URLInfoAbout":         "https://github.com/n2ns/hyperhand",
 	}, map[string]uint32{
 		"NoModify":      1,
 		"NoRepair":      1,

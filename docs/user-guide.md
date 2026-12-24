@@ -12,7 +12,7 @@ HyperHand consists of a tray program and a Windows service on the host, and a sm
 
 ## 1. Download
 
-Download from [Releases](https://github.com/n2ns/hyper-hand/releases):
+Download from [Releases](https://github.com/n2ns/hyperhand/releases):
 
 | Package | How to install |
 | --- | --- |
@@ -208,7 +208,7 @@ The examples in [docs/hooks/](hooks/) call `vm_end_turn` without arguments, so w
 
 ### From a release
 
-1. Download the new setup wizard from [Releases](https://github.com/n2ns/hyper-hand/releases).
+1. Download the new setup wizard from [Releases](https://github.com/n2ns/hyperhand/releases).
 2. Finish active VM tool requests, then run the wizard as the original installing user and approve UAC. It updates the existing installation, including one originally installed from the ZIP or command-line EXE, and restarts the host components. The startup preference is preserved. Alternatively, extract the new ZIP's executables together and run `hyperhand.exe install`.
 3. Reconnect the MCP client after the tray returns.
 4. Ask the AI to call `vm_update_agent` for each VM. It sends the installed `hyperhand-agent.exe` to the running agent, which replaces itself and restarts. Until then, tools refuse an agent that speaks an older protocol with `agent_outdated`.
