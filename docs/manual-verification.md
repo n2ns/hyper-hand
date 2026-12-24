@@ -1,6 +1,6 @@
 # Manual Verification
 
-How to accept a HyperHand change on the installed host and a real guest. Results are not kept as records: when a check passes, its TODO item (or the passed part) is removed, and a conclusion users rely on becomes a sentence in the README's Known limitations; pending checks are in [TODO](../TODO.md). Upstream facts found while testing go to [research](research/).
+How to accept a HyperHand change on the installed host and a real guest. Results are not kept as records: when a check passes, its TODO item (or the passed part) is removed, and a conclusion users rely on becomes a sentence in the README's Known limitations; pending checks are in [TODO](../TODO.md). Upstream facts found while testing go to the research records, which are kept outside this repository ([document map](doc-map.md#rules)).
 
 ## Test VMs
 
@@ -34,21 +34,21 @@ How to accept a HyperHand change on the installed host and a real guest. Results
 
 | Check | Setup |
 | --- | --- |
-| Interactive UAC | Set `ConsentPromptBehaviorAdmin` to 2 with `vm_exec admin` inside the temporary checkpoint. Start the elevated program from a `background: true` job with `Start-Process -Verb RunAs`, so the agent stays free; watch the prompt with `vm_observe` and answer with raw `vm_key alt+y` or `esc` ([Windows fact 5](research/windows.md#uac)). A waiting `vm_exec admin` blocks other agent calls, including screenshots. |
+| Interactive UAC | Set `ConsentPromptBehaviorAdmin` to 2 with `vm_exec admin` inside the temporary checkpoint. Start the elevated program from a `background: true` job with `Start-Process -Verb RunAs`, so the agent stays free; watch the prompt with `vm_observe` and answer with raw `vm_key alt+y` or `esc`. A waiting `vm_exec admin` blocks other agent calls, including screenshots. |
 | No signed-in user | Set `AutoAdminLogon` to `0` under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon` inside the temporary checkpoint, then `vm_shutdown` and `vm_start`. |
-| Enhanced session | The user allows enhanced session mode on the host (`Set-VMHost -EnableEnhancedSessionMode $true`) and signs in through VMConnect's enhanced session; set it back afterwards. See [Hyper-V facts 7 to 10](research/hyper-v.md#enhanced-session-and-the-console). |
+| Enhanced session | The user allows enhanced session mode on the host (`Set-VMHost -EnableEnhancedSessionMode $true`) and signs in through VMConnect's enhanced session; set it back afterwards. |
 | Production checkpoints | `vm_set_checkpoint_type ProductionOnly`, then back to `Standard`. Leave a marker file before and after the checkpoint to see what the disk holds. |
-| Blocked shutdown | Leave unsaved text in Notepad and call `vm_shutdown` inside the temporary checkpoint; the guest may end up at an unusable sign-in screen ([Hyper-V fact 6](research/hyper-v.md#shutdown)), recovered only with `vm_turn_off` or `vm_restore`. |
+| Blocked shutdown | Leave unsaved text in Notepad and call `vm_shutdown` inside the temporary checkpoint; the guest may end up at an unusable sign-in screen, recovered only with `vm_turn_off` or `vm_restore`. |
 | Hung window | A WinForms fixture whose UI thread sleeps (for example 240 s) after its control tree was read. |
 | Busy AutoCAD | An AutoLISP loop that creates many entities (1.5 million circles hang the main window for about a minute). |
 | Mirror interruption | A large source file (3 GiB) and an extra file in the target, so a partial apply is visible; interrupt during the stream (MCP cancellation, or `dev-install --no-build`) and check for leftover `.hhpart` and `hyperhand-mirror-*` files on host and guest. |
 | Old agent | Push the agent of an older release into the guest and start its `install`; tools then return `agent_outdated` until `vm_update_agent`. |
-| Long control lists | A WinForms window with Win32 `ListBox`es of, for example, 150 and 1,200 items, which expose every item to UI Automation. File Explorer's item view is not one: it exposes only realized items ([Windows fact 15](research/windows.md#explorer)). |
-| Packaged apps | Calculator and Settings are packaged on Windows 10. Calculator is multi-instance: a second activation starts another process ([Windows fact 12](research/windows.md#packaged-apps)); stop every instance you started. |
-| Shell flyout | A raw Windows key press opens the Start flyout; its process depends on the Windows build and `vm_windows` does not list it ([Windows fact 13](research/windows.md#shell-flyouts)). |
+| Long control lists | A WinForms window with Win32 `ListBox`es of, for example, 150 and 1,200 items, which expose every item to UI Automation. File Explorer's item view is not one: it exposes only realized items. |
+| Packaged apps | Calculator and Settings are packaged on Windows 10. Calculator is multi-instance: a second activation starts another process; stop every instance you started. |
+| Shell flyout | A raw Windows key press opens the Start flyout; its process depends on the Windows build and `vm_windows` does not list it. |
 | Screenshot size | Compare the saved PNG's header with the expected size, and read the screen size from a `max_size: -1` screenshot first. |
-| Opening a folder | Start Explorer with `vm_exec` (`Start-Process explorer.exe -ArgumentList <folder>`) and find the window by title; `vm_launch` of `explorer.exe` cannot follow it ([Windows fact 14](research/windows.md#explorer)). |
-| Typing into the Run dialog | Keep commands at 259 characters or fewer after variable expansion ([Windows fact 4](research/windows.md#input-and-focus)). |
+| Opening a folder | Start Explorer with `vm_exec` (`Start-Process explorer.exe -ArgumentList <folder>`) and find the window by title; `vm_launch` of `explorer.exe` cannot follow it. |
+| Typing into the Run dialog | Keep commands at 259 characters or fewer after variable expansion. |
 
 ## Release package
 

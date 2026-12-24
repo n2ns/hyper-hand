@@ -14,8 +14,8 @@ Read the relevant sections before changing behavior; a task does not require rea
 | A tool's arguments, results, errors or limits | Its chapter in [Features](docs/features.md) (read only that chapter; section numbers are global). |
 | Results, error codes, VM selection or task ownership | [Results, errors and VM selection](docs/features/results-errors.md), [Architecture](docs/features/architecture.md). |
 | Host and agent exchange | [Wire protocol](docs/features/wire-protocol.md) and `internal/proto`. |
-| Host installer, service, tray or VMConnect viewer | [Host tray](docs/features/host-tray.md); [Hyper-V research](docs/research/hyper-v.md#vmconnect). |
-| Behavior that depends on Hyper-V, Windows, UI Automation or AutoCAD | The facts in [research](docs/research/); re-verify the affected ones after upgrades. |
+| Host installer, service, tray or VMConnect viewer | [Host tray](docs/features/host-tray.md); the Hyper-V research record (next row). |
+| Behavior that depends on Hyper-V, Windows, UI Automation or AutoCAD | The research records, kept outside this repository; `build/local-test-environment.md` on this checkout names their location. Re-verify the affected facts after upgrades. |
 | Building, tests, development installs or releasing | [Building](docs/building.md). |
 | Running the automated tests, also from parallel worktrees, and reproducing a defect before fixing it | The `windows-test` skill ([SKILL.md](.agents/skills/windows-test/SKILL.md)). |
 | Installing a build on the host and updating guest agents | The `dev-install` skill ([SKILL.md](.agents/skills/dev-install/SKILL.md)). |

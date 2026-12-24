@@ -165,7 +165,7 @@ class Run:
 
     def open_start_flyout(self):
         """Opens the Start flyout with a raw Windows key press (Hyper-V keyboard, no checks). Which process hosts it
-        depends on the Windows build (research/windows.md); vm_windows does not list it."""
+        depends on the Windows build; vm_windows does not list it."""
         self.call("vm_key", keys="win")
         time.sleep(1.5)
 

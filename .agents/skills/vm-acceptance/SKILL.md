@@ -33,5 +33,5 @@ Results are not written up as records ([document map](../../../docs/doc-map.md#r
 
 - Passed: remove the item, or its passed part, from [TODO](../../../TODO.md). A conclusion users rely on becomes a sentence in README's Known limitations.
 - Not passed or not run: keep or narrow the TODO item with what is still open.
-- Facts learned about Hyper-V, Windows, UI Automation or an application go to [research](../../../docs/research/) with date, environment and how they were observed; changed behavior goes to its Features chapter.
+- Facts learned about Hyper-V, Windows, UI Automation or an application go to the research records, kept outside this repository (location in `build/local-test-environment.md`), with date, environment and how they were observed; changed behavior goes to its Features chapter.
 - Report to the user: build version, what passed, what failed or was not run, and where the evidence is.

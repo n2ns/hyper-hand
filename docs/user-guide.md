@@ -108,7 +108,7 @@ Start a new session in the client afterwards. The tools are loaded when the sess
 Before you start:
 
 - The VM is running and a user is logged on to the desktop.
-- Any keyboard layout or input method may be active. The install command is typed through the Hyper-V keyboard, which sends the characters themselves; it arrived unchanged with US, German and French layouts and with Microsoft Pinyin in Chinese mode ([Hyper-V fact 15](research/hyper-v.md#keyboard)). Japanese and Korean input methods have not been tested; if the command arrives garbled, see [Typed text is garbled or missing](#typed-text-is-garbled-or-missing).
+- Any keyboard layout or input method may be active. The install command is typed through the Hyper-V keyboard, which sends the characters themselves; it arrived unchanged with US, German and French layouts and with Microsoft Pinyin in Chinese mode. Japanese and Korean input methods have not been tested; if the command arrives garbled, see [Typed text is garbled or missing](#typed-text-is-garbled-or-missing).
 
 Ask the AI to call `vm_install_agent`. It:
 
@@ -267,7 +267,7 @@ Tools that need the agent refuse with `agent_required`, or `vm_install_agent` re
 
 ### Typed text is garbled or missing
 
-The Hyper-V keyboard sends the characters themselves, so US, German and French layouts and Microsoft Pinyin (also in Chinese mode) leave them unchanged ([Hyper-V fact 15](research/hyper-v.md#keyboard)). An input method that was not tested (Japanese, Korean) could still alter them in `vm_install_agent` and `vm_type` without the agent: switch it to its English mode, or set English as the default input method (see [Set the guest default input method to English](#set-the-guest-default-input-method-to-english)). [Installing the agent manually](#install-the-guest-agent-manually) avoids the problem for the install. With the agent installed, `vm_type` injects Unicode key events in the user's session and is not affected.
+The Hyper-V keyboard sends the characters themselves, so US, German and French layouts and Microsoft Pinyin (also in Chinese mode) leave them unchanged. An input method that was not tested (Japanese, Korean) could still alter them in `vm_install_agent` and `vm_type` without the agent: switch it to its English mode, or set English as the default input method (see [Set the guest default input method to English](#set-the-guest-default-input-method-to-english)). [Installing the agent manually](#install-the-guest-agent-manually) avoids the problem for the install. With the agent installed, `vm_type` injects Unicode key events in the user's session and is not affected.
 
 ### The screenshot is black or shows the lock screen
 
