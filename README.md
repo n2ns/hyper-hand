@@ -2,10 +2,10 @@
 
 **Give your AI agent a Windows VM it can see, operate and roll back.**
 
-[![GitHub Stars](https://img.shields.io/github/stars/n2ns/hyperhand?style=flat&logo=github&label=Stars&color=e3b341)](#-star-history)
-[![release](https://img.shields.io/github/v/release/n2ns/hyperhand)](https://github.com/n2ns/hyperhand/releases/latest)
-[![downloads](https://img.shields.io/github/downloads/n2ns/hyperhand/total)](https://github.com/n2ns/hyperhand/releases)
-[![license](https://img.shields.io/github/license/n2ns/hyperhand)](https://github.com/n2ns/hyperhand/blob/main/LICENSE)
+[![Release](https://img.shields.io/github/v/release/n2ns/hyperhand?style=flat&label=Release&color=007ec6)](https://github.com/n2ns/hyperhand/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/n2ns/hyperhand/total?style=flat&label=Downloads&color=2ea44f)](https://github.com/n2ns/hyperhand/releases)
+[![License](https://img.shields.io/github/license/n2ns/hyperhand?style=flat&label=License&color=64748b)](https://github.com/n2ns/hyperhand/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/n2ns/hyperhand?style=flat&label=Stars&color=e3b341&logo=github)](#-star-history)
 
 HyperHand is an MCP server for Windows and Hyper-V. Connect Claude Code, Codex or another MCP client to let your agent test installers, operate desktop software, run commands and check the results in a virtual machine.
 
@@ -19,6 +19,10 @@ For example, after setup, ask your agent:
 
 > [!WARNING]
 > HyperHand gives an AI full control of your virtual machines. Use VMs you can afford to lose, and keep checkpoints. Any program on your computer can reach HyperHand's local MCP endpoint, which has no password.
+
+![HyperHand steps through a Windows setup wizard in a guest VM, from the welcome screen to the completion page](docs/images/installer-replay.gif)
+
+*Replay from a Windows 10 VM test. The guest ran the HyperHand installer as a test application. The frames come from keyboard and click captures.*
 
 ## What you can use it for
 
@@ -57,11 +61,15 @@ Administrator approval is required to install, update or uninstall HyperHand on 
 
 3. **Connect your VM.** Start it and log on. Ask the AI: "Install the HyperHand agent in Win10." Replace `Win10` with your VM's name. The guest agent starts at every logon from then on.
 
-4. **Try a first task.** Ask the AI:
+4. **Check the connection.** Ask the AI to run `vm_doctor` for your VM and report any problems before you try the desktop.
+
+5. **Try a first task.** Ask the AI:
 
    > In the Win10 VM, open Notepad, type "Hello from HyperHand", save it as `hello.txt` on the guest desktop and take a screenshot of the result.
 
-The [user guide](docs/user-guide.md) covers optional guest setup, updates and troubleshooting. To check a connection, ask the AI to run `vm_doctor` for your VM and report the results.
+The [user guide](docs/user-guide.md) covers optional guest setup, updates and troubleshooting.
+
+⭐ If HyperHand helps you test a Windows app in a VM, [star HyperHand on GitHub](https://github.com/n2ns/hyperhand).
 
 ## Features
 
@@ -116,9 +124,11 @@ Uninstall the guest agent first, then the host: run `%LOCALAPPDATA%\HyperHand\hy
 - [Python client](client/README.md): calling HyperHand from scripts without an MCP client.
 - [Changelog](CHANGELOG.md)
 
-## ⭐ Star History
+## More from N2NS Lab
 
-If HyperHand helps you test a Windows app in a VM, [give HyperHand a star on GitHub](https://github.com/n2ns/hyperhand).
+- [N2N Nexus](https://github.com/n2ns/n2n-nexus) — Connect AI coding sessions so they can exchange messages and delegate work across machines.
+
+## ⭐ Star History
 
 <a href="https://www.star-history.com/#n2ns/hyperhand&amp;Date">
   <picture>
