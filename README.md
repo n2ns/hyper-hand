@@ -2,6 +2,7 @@
 
 **Give your AI agent a Windows VM it can see, operate and roll back.**
 
+[![GitHub Stars](https://img.shields.io/github/stars/n2ns/hyperhand?style=flat&logo=github&label=Stars&color=e3b341)](#-star-history)
 [![release](https://img.shields.io/github/v/release/n2ns/hyperhand)](https://github.com/n2ns/hyperhand/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/n2ns/hyperhand/total)](https://github.com/n2ns/hyperhand/releases)
 [![license](https://img.shields.io/github/license/n2ns/hyperhand)](https://github.com/n2ns/hyperhand/blob/main/LICENSE)
@@ -114,6 +115,17 @@ Uninstall the guest agent first, then the host: run `%LOCALAPPDATA%\HyperHand\hy
 - [Privacy](docs/privacy.md): what is stored and what goes over the wire.
 - [Python client](client/README.md): calling HyperHand from scripts without an MCP client.
 - [Changelog](CHANGELOG.md)
+
+## ⭐ Star History
+
+If HyperHand helps you test a Windows app in a VM, [give HyperHand a star on GitHub](https://github.com/n2ns/hyperhand).
+
+<a href="https://www.star-history.com/#n2ns/hyperhand&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=n2ns/hyperhand&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=n2ns/hyperhand&amp;type=Date" alt="HyperHand Star History" width="100%">
+  </picture>
+</a>
 
 ## License
 
